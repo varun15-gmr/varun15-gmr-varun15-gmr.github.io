@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Three Little Questions 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ffd6e8,#ff8fab);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  max-width:340px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  z-index:2;
+}
+
+h1{
+  color:#ff4d79;
+}
+
+p{
+  font-size:18px;
+  color:#444;
+}
+
+button{
+  margin:8px;
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d79;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#e63b66;
+}
+
+.heart{
+  position:absolute;
+  color:#ff4d79;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Hi 💖</h1>
+
+  
+  <p>Dear <b>BHAVYA (Daal Pakwaan)</b>,</p>
+
+  <p id="question">Question 1: Are uh exicited to see this babyy?? 😊</p>
+
+  <div id="buttons">
+    <button onclick="q1yes()">Yes.!! 😄</button>
+    <button onclick="q1ok()">A little 🙂</button>
+  </div>
+
+  <p id="reply"></p>
+</div>
+
+<script>
+function q1yes(){
+  nextQ2();
+}
+function q1ok(){
+  nextQ2();
+}
+
+function nextQ2(){
+  document.getElementById("question").innerText =
+    "Question 2: Do you like cute surprises? 🎁";
+  document.getElementById("buttons").innerHTML =
+    '<button onclick="q2yes()">Yes 💖</button><button onclick="q2ok()">They are nice 😊</button>';
+}
+
+function q2yes(){
+  nextQ3();
+}
+function q2ok(){
+  nextQ3();
+}
+
+function nextQ3(){
+  document.getElementById("question").innerText =
+    "Question 3: So will uh be mine valentine babbyy???.. 🌸";
+  document.getElementById("buttons").innerHTML =
+    '<button onclick="final()">Of course 😄</button><button onclick="final()">Yes 🙂</button>';
+}
+
+function final(){
+  document.getElementById("question").innerText =
+    "Thank you for answering 💕";
+  document.getElementById("buttons").innerHTML = "";
+  document.getElementById("reply").innerText =
+    "I LOOOOOVVVVEEEEEEE UHHHHHH SOOOOOO MUCCCHHH !!!!.... 💝✨";
+}
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
